@@ -61,9 +61,11 @@ def test_signup_adds_participant(client, activity):
     # Assert
     assert response.status_code == 200
     assert response.json() == {
-        "message": f"Signed up {email} for {activity_name}"
+        "message": f"Signed up {email} for {activity_name}",
+        "activity": details,
     }
     assert details["participants"] == [email]
+    assert client.get("/activities").json()[activity_name] == details
 
 
 def test_signup_returns_not_found_for_unknown_activity(client):
